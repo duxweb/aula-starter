@@ -1,16 +1,15 @@
 # Aula starter deployment.
 #
 # Default (SQLite):
-#   AULA_INSTALL_TOKEN="$(openssl rand -hex 32)" docker compose up -d --build
-#   open http://localhost:8080/install and paste the token
+#   docker compose up -d --build
+#   open http://localhost:8080/install to complete setup
 #
 # With MySQL 8 / PostgreSQL 16 (also reachable at host `mysql` / `postgres`):
 #   docker compose --profile mysql up -d --build
 #   docker compose --profile postgres up -d --build
 #
 # Compose reads a local `.env` automatically, so a `.env` file can hold
-# AULA_INSTALL_TOKEN, MYSQL_PASSWORD, POSTGRES_PASSWORD, etc.
-# The setup token is only needed until storage/install.lock exists.
+# APP_SECRET, MYSQL_PASSWORD, POSTGRES_PASSWORD, etc.
 
 services:
   aula:
@@ -28,12 +27,9 @@ services:
       AULA_ADDR: ":8080"
       # Restarts inside Docker must delegate to the container supervisor.
       AULA_RESTART_MODE: supervisor
-      # Required by /install on first run; empty (unset) once the wizard has
-      # written storage/install.lock.
-      AULA_INSTALL_TOKEN: ${AULA_INSTALL_TOKEN:-}
-      # Optional: replace config/ai.key so encrypted AI credentials survive
-      # even if config/ is not persisted.
-      AULA_AI_ENCRYPTION_KEY: ${AULA_AI_ENCRYPTION_KEY:-}
+      # Optional: explicit application secret for kit.Crypt() and JWT key
+      # derivation (auto-generated into config/app.toml on /install if omitted).
+      APP_SECRET: ${APP_SECRET:-}
     volumes:
       # On Linux, make these writable by the container user (uid 10001):
       #   sudo chown -R 10001:10001 config storage plugins

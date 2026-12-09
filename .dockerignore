@@ -2,6 +2,7 @@
 .git
 .github
 dist
+.aula
 data
 storage
 plugins
