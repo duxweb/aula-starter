@@ -61,7 +61,7 @@ aula-starter/
 ├── plugins.go           # Ed25519 签名进程插件配置
 ├── app/                 # （按需生成）自定义 Go 业务模块目录，由 aula gen module / eject 创建
 ├── public/admin/        # （可选，默认不存在）仅用于宿主侧热覆盖；模块自身页面与多语言默认通过 embed.FS 打包在模块内部
-├── config/              # 运行时配置（database.toml、ai.key、可选 plugin-keys.json）
+├── config/              # 运行时配置（app.toml、database.toml、可选 plugin-keys.json）
 ├── storage/             # 运行时数据（aula.sqlite、上传文件、install.lock）
 └── Dockerfile           # 多阶段单二进制生产镜像
 ```
@@ -78,7 +78,7 @@ aula-starter/
 | `AULA_RESTART_MODE` | *(进程内重启)* | Docker / Kubernetes / systemd 部署时设为 `supervisor`，由外部进程管理器拉起重启 |
 | `AULA_FRONTEND_DIR` | *(内置前端)* | 自定义编译的 Lumi 前端目录（需含 `lumi-admin.js`、`lumi-admin.css` 及资源文件） |
 | `AULA_FRONTEND_URL` | `/admin/lumi` | Lumi 前端访问前缀（仅在未设置 `AULA_FRONTEND_DIR` 时支持设为 `https://` CDN 地址） |
-| `AULA_AI_ENCRYPTION_KEY` | *(自动生成 `config/ai.key`)* | 显式指定 AI 模型密钥加密主密钥 |
+| `APP_SECRET` | *(自动生成 `config/app.toml`)* | 通用应用密钥，供 `kit.Crypt()` 加解密、签名与 JWT 派生使用（支持 `go run . crypt:key` / `crypt:rotate`） |
 | `AULA_PLUGIN_KEYS` | `config/plugin-keys.json` | 签名插件信任的 Ed25519 公钥环路径 |
 | `AULA_ALLOW_UNSIGNED_PLUGINS` | `false` | 仅限本地开发允许加载未签名 gRPC 插件（必须同时设置 `AULA_DEV=true`） |
 | `AULA_MODULE_MARKET` | *(内置目录)* | 自定义模块/插件市场目录 URL 或本地 JSON 路径 |
@@ -208,7 +208,7 @@ docker run -d --name aula-admin \
 ```
 
 > **生产注意事项：**
-> - 务必持久化 `config/ai.key`（或通过 `AULA_AI_ENCRYPTION_KEY` 注入）与数据库，否则重启后无法解密已保存的 AI 密钥。
+> - 务必持久化 `config/app.toml` 中的 `secret`（或在多副本间统一注入 `APP_SECRET`）与数据库；需要轮换密钥时运行 `go run . crypt:rotate`。
 > - 源码模块同时支持 SQLite、MySQL 与 PostgreSQL；隔离进程 gRPC 插件需使用 MySQL 或 PostgreSQL。
 
 ---

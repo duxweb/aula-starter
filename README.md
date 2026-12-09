@@ -61,7 +61,7 @@ aula-starter/
 ├── plugins.go           # Signed out-of-process gRPC plugin configuration
 ├── app/                 # (Created on demand) Your custom Go modules via aula gen module / eject
 ├── public/admin/        # (Optional, absent by default) Host-side override only — modules embed pages/ & locales/ via embed.FS
-├── config/              # Runtime config (database.toml, ai.key, optional plugin-keys.json)
+├── config/              # Runtime config (app.toml, database.toml, optional plugin-keys.json)
 ├── storage/             # Runtime data (aula.sqlite, uploads, install.lock)
 └── Dockerfile           # Multi-stage single-binary production image
 ```
@@ -78,7 +78,7 @@ aula-starter/
 | `AULA_RESTART_MODE` | *(in-process)* | Set to `supervisor` in Docker / Kubernetes / systemd so restarts delegate to the container supervisor |
 | `AULA_FRONTEND_DIR` | *(embedded)* | Local directory of a custom Lumi build (`lumi-admin.js`, `lumi-admin.css`, assets) |
 | `AULA_FRONTEND_URL` | `/admin/lumi` | Base URL serving the Lumi frontend (use an `https://` CDN URL only when `AULA_FRONTEND_DIR` is unset) |
-| `AULA_AI_ENCRYPTION_KEY` | *(auto `config/ai.key`)* | Explicit encryption key for AI provider credentials |
+| `APP_SECRET` | *(auto `config/app.toml`)* | Application secret for `kit.Crypt()` encryption, signing, and JWT key derivation (`go run . crypt:key` / `crypt:rotate`) |
 | `AULA_PLUGIN_KEYS` | `config/plugin-keys.json` | Trusted Ed25519 public key ring for signed gRPC plugins |
 | `AULA_ALLOW_UNSIGNED_PLUGINS` | `false` | Dev-only toggle for unsigned gRPC plugins (requires `AULA_DEV=true`) |
 | `AULA_MODULE_MARKET` | *(built-in catalog)* | Custom module/plugin catalog URL or local JSON path |
@@ -208,7 +208,7 @@ docker run -d --name aula-admin \
 ```
 
 > **Production notes:**
-> - Persist both `config/ai.key` (or `AULA_AI_ENCRYPTION_KEY`) and your database so encrypted AI credentials remain decryptable across restarts.
+> - Persist `config/app.toml` `secret` (or inject `APP_SECRET` identically across replicas) and your database; rotate keys safely via `go run . crypt:rotate`.
 > - All source modules run on SQLite, MySQL, or PostgreSQL; out-of-process gRPC plugins require MySQL or PostgreSQL.
 
 ---

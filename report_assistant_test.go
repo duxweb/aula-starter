@@ -150,7 +150,6 @@ func queueReportProvider(t *testing.T) *httptest.Server {
 func TestReportAssistantApprovesDailyQueueReport(t *testing.T) {
 	root := t.TempDir()
 	t.Chdir(root)
-	t.Setenv("AULA_AI_ENCRYPTION_KEY", "local-report-fixture")
 	provider := queueReportProvider(t)
 	t.Cleanup(provider.Close)
 	ctx := context.Background()

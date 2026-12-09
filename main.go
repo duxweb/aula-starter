@@ -9,6 +9,7 @@ import (
 	"github.com/duxweb/runa"
 	"github.com/duxweb/runa/auth"
 	"github.com/duxweb/runa/cache"
+	"github.com/duxweb/runa/crypt"
 	"github.com/duxweb/runa/event"
 	"github.com/duxweb/runa/lock"
 	runalog "github.com/duxweb/runa/log"
@@ -41,6 +42,7 @@ func main() {
 	)
 	app.Install(
 		runalog.Provider(runalog.Register(runalog.DefaultName, runalog.Console())),
+		crypt.Provider(),
 		auth.Provider(),
 		event.Provider(),
 		cache.Provider(),
