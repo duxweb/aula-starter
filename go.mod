@@ -3,13 +3,13 @@ module github.com/duxweb/aula-starter
 go 1.27.3
 
 require (
-	github.com/duxweb/aula v0.1.10
-	github.com/duxweb/aula-modules/ai v0.1.7
-	github.com/duxweb/aula-modules/data v0.1.7
-	github.com/duxweb/aula-modules/extensions v0.1.7
-	github.com/duxweb/aula-modules/install v0.1.7
-	github.com/duxweb/aula-modules/knowledge v0.1.7
-	github.com/duxweb/aula-modules/system v0.1.7
+	github.com/duxweb/aula v0.1.11
+	github.com/duxweb/aula-modules/ai v0.1.8
+	github.com/duxweb/aula-modules/data v0.1.8
+	github.com/duxweb/aula-modules/extensions v0.1.8
+	github.com/duxweb/aula-modules/install v0.1.8
+	github.com/duxweb/aula-modules/knowledge v0.1.8
+	github.com/duxweb/aula-modules/system v0.1.8
 	github.com/duxweb/runa v0.1.9
 	github.com/duxweb/runa/auth v0.1.5
 	github.com/duxweb/runa/cache v0.1.5
@@ -103,7 +103,7 @@ require (
 	github.com/cohesion-org/deepseek-go v1.3.4 // indirect
 	github.com/dslipak/pdf v0.0.2 // indirect
 	github.com/dustin/go-humanize v1.0.1 // indirect
-	github.com/duxweb/oro v0.1.5 // indirect
+	github.com/duxweb/oro v0.1.6 // indirect
 	github.com/duxweb/runa/ai v0.1.5 // indirect
 	github.com/duxweb/runa/ai/agent v0.1.5 // indirect
 	github.com/duxweb/runa/ai/model/ark v0.1.5 // indirect
@@ -230,15 +230,15 @@ require (
 	go.opentelemetry.io/otel/trace v1.45.0 // indirect
 	go.yaml.in/yaml/v4 v4.0.0-rc.2 // indirect
 	golang.org/x/arch v0.15.0 // indirect
-	golang.org/x/crypto v0.57.0 // indirect
-	golang.org/x/exp v0.0.0-20250305212735-054e65f0b394 // indirect
+	golang.org/x/crypto v0.58.0 // indirect
+	golang.org/x/exp v0.0.0-20251023183803-a4bb9ffd2546 // indirect
 	golang.org/x/image v0.25.0 // indirect
 	golang.org/x/mod v0.43.0 // indirect
-	golang.org/x/net v0.60.0 // indirect
+	golang.org/x/net v0.61.0 // indirect
 	golang.org/x/oauth2 v0.36.0 // indirect
-	golang.org/x/sync v0.23.0 // indirect
-	golang.org/x/sys v0.48.0 // indirect
-	golang.org/x/text v0.42.0 // indirect
+	golang.org/x/sync v0.24.0 // indirect
+	golang.org/x/sys v0.49.0 // indirect
+	golang.org/x/text v0.43.0 // indirect
 	golang.org/x/time v0.15.0 // indirect
 	google.golang.org/api v0.197.0 // indirect
 	google.golang.org/genai v1.76.0 // indirect
