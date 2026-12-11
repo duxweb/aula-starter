@@ -11,10 +11,14 @@
 <br />
 
 <a href="https://duxweb.github.io/aula/">
-  <img src="https://raw.githubusercontent.com/duxweb/aula/main/assets/readme/hero.svg" alt="Aula Starter" width="760">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/duxweb/aula/main/assets/brand/logo-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/duxweb/aula/main/assets/brand/logo-brand.svg" />
+    <img src="https://raw.githubusercontent.com/duxweb/aula/main/assets/brand/logo-brand.svg" alt="Aula Starter" width="72" height="72" />
+  </picture>
 </a>
 
-<h3 align="center">Aula Starter</h3>
+<h1 align="center">Aula Starter</h1>
 
 <p align="center">
   Official starter template for <strong><a href="https://github.com/duxweb/aula">Aula</a></strong> — the <strong>AI-Driven Go Admin Framework</strong>.<br />
@@ -34,6 +38,10 @@
 </p>
 
 </div>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/duxweb/aula/main/assets/readme/preview-dashboard-en.png" alt="Aula Admin — Zero-Build Dark Dashboard in macOS Browser" width="100%" />
+</p>
 
 <details>
   <summary><strong>Table of Contents</strong></summary>

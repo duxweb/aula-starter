@@ -11,10 +11,14 @@
 <br />
 
 <a href="https://duxweb.github.io/aula/zh-cn/">
-  <img src="https://raw.githubusercontent.com/duxweb/aula/main/assets/readme/hero-zh.svg" alt="Aula Starter" width="760">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/duxweb/aula/main/assets/brand/logo-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/duxweb/aula/main/assets/brand/logo-brand.svg" />
+    <img src="https://raw.githubusercontent.com/duxweb/aula/main/assets/brand/logo-brand.svg" alt="Aula Starter" width="72" height="72" />
+  </picture>
 </a>
 
-<h3 align="center">Aula Starter</h3>
+<h1 align="center">Aula Starter</h1>
 
 <p align="center">
   <strong><a href="https://github.com/duxweb/aula">Aula</a></strong> 官方项目启动模板——<strong>AI 驱动的 Go 后台开发框架</strong><br />
@@ -34,6 +38,10 @@
 </p>
 
 </div>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/duxweb/aula/main/assets/readme/preview-dashboard-zh.png" alt="Aula 管理后台 — 暗色零构建仪表盘浏览器预览" width="100%" />
+</p>
 
 <details>
   <summary><strong>目录导航</strong></summary>
