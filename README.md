@@ -265,6 +265,7 @@ You can also place `[openapi.basic_auth]` directly inside `config/app.toml`.
 
 Every Aula module embeds its own `pages/`, `locales/`, `settings/`, and `ext/` via Go `embed.FS` (`kit.Assets(assets)`) — **`public/admin/` is never required** for normal development or module publishing. Set `AULA_DEV=true` locally to hot-reload module `pages/` and `locales/` from disk.
 
+- **Host-level custom Lumi components (zero base rebuild, no Go edits)**: drop `public/admin/ext/index.js` (plain ESM JS or a pre-compiled ESM component bundle consuming `runtime` / `window.LumiAdmin.runtime`) + optional `public/admin/ext/index.css` to register custom `components`, `actions`, `handlers`, or `drawers` without editing `modules.gen.go` or rebuilding Lumi. Aula auto-discovers both files into `/admin/config.json` `modules` and the Admin HTML shell (or add extra URLs via `FrontendConfig.Modules` / `FrontendConfig.Styles` in `frontend.go`).
 - **Optional host-side override**: tweak a single page from an installed module without editing its Go source by placing a file at `public/admin/assets/<module>/pages/<file>.json`.
 - **Custom Lumi build**: build with Vite `base: './'` into `web/dist/` and run `AULA_FRONTEND_DIR=web/dist AULA_FRONTEND_URL=/project-ui go run .`.
 - **CDN or custom embedded build**: set `AULA_FRONTEND_URL=https://cdn.example.com/lumi/`, or assign `FrontendConfig.Base` in `frontend.go` to your own `embed.FS`.

@@ -265,6 +265,7 @@ enabled = false
 
 每个 Aula 模块都通过 Go `embed.FS`（`kit.Assets(assets)`）把自身的 `pages/`、`locales/`、`settings/`、`ext/` 打包在模块内部——**正常开发和发布模块完全不需要 `public/admin/` 目录**。本地开发设置 `AULA_DEV=true` 即可免重启热加载磁盘上的页面与多语言。
 
+- **宿主侧扩展自定义 Lumi 组件（免重编译基座、免改 Go 代码）**：直接将 `public/admin/ext/index.js`（原生 ESM JS，或复用 `runtime` / `window.LumiAdmin.runtime` 预编译的组件 ESM 产物）与可选 `public/admin/ext/index.css` 放入项目根目录，无需修改 `modules.gen.go` 或重编译 Lumi 基座即可注册自定义 `components`、`actions`、`handlers`、`drawers`。Aula 会自动注入 `/admin/config.json` 的 `modules` 与管理端 HTML 样式表（也可在 `frontend.go` 中通过 `FrontendConfig.Modules` / `FrontendConfig.Styles` 追加额外 URL）。
 - **可选宿主侧单页覆写**：不想修改第三方/官方模块源码、只想微调某 1 个页面时，可在 `public/admin/assets/<模块名>/pages/<文件名>.json` 放同名文件覆盖。
 - **自编译 Lumi 前端**：使用 Vite `base: './'` 编译到 `web/dist/` 后运行 `AULA_FRONTEND_DIR=web/dist AULA_FRONTEND_URL=/project-ui go run .`。
 - **CDN 或内嵌单二进制**：设置 `AULA_FRONTEND_URL=https://cdn.example.com/lumi/`，或在 `frontend.go` 中为 `FrontendConfig.Base` 传入自定义 `embed.FS`。
