@@ -6,6 +6,7 @@ import (
 	"os"
 
 	"github.com/duxweb/aula"
+	"github.com/duxweb/aula/monitor"
 	"github.com/duxweb/runa"
 	"github.com/duxweb/runa/auth"
 	"github.com/duxweb/runa/cache"
@@ -29,7 +30,7 @@ func main() {
 	if root == "" {
 		root = "."
 	}
-	plugins, err := pluginConfig(root)
+	plugins, err := aula.PluginConfigFromEnv(root)
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -59,6 +60,7 @@ func main() {
 			aula.WithModules(projectModules()...),
 		),
 	)
+	monitor.Install(app, os.Getenv("AULA_MONITOR_TOKEN"))
 	if err := app.Run(context.Background()); err != nil {
 		log.Fatal(err)
 	}

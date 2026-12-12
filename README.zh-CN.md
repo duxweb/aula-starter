@@ -135,7 +135,6 @@ aula-starter/
 ├── modules.gen.go       # 模块注册清单（由 aula CLI 自动维护）
 ├── aula.modules.json    # 已安装的官方模块版本清单
 ├── frontend.go          # Lumi 前端基础包与静态资源配置
-├── plugins.go           # Ed25519 签名进程插件配置
 ├── Makefile             # 本地开发、测试、格式化、跨平台编译与数据库容器快捷命令
 ├── Dockerfile           # 多阶段单二进制生产镜像
 ├── docker-compose.yml   # 容器编排配置（支持 mysql / postgres 可选 profile）
@@ -165,6 +164,8 @@ aula-starter/
 ---
 
 ## 日常开发工作流
+
+本地联调时将 `aula`、`aula-modules`、`dux-orm` 和 `runa` 放在本项目同级目录。首次配置可将 `go.work.example` 复制为 `go.work`，已有工作区时保留原配置并对照补充。用 `go env GOWORK` 确认生效。启动时通过 `aula.PluginConfigFromEnv(root)` 加载插件配置。发布前用 `GOWORK=off go build -mod=readonly ./...` 验证固定版本依赖。
 
 ### 1. 生成与管理模块
 
@@ -344,3 +345,7 @@ docker compose up -d --build
 [badge-docker]: https://img.shields.io/badge/Docker-开箱部署-2496ED?style=for-the-badge&logo=docker&logoColor=white
 [badge-db]: https://img.shields.io/badge/SQLite_|_MySQL_|_PostgreSQL-334155?style=for-the-badge
 [docs-deploy-url]: https://duxweb.github.io/aula/zh-cn/guide/deployment/
+
+## 运行检查
+
+通过随机密钥 `AULA_MONITOR_TOKEN` 启用 Runa Observe，并将 `/_ops/` 限制在运维网络。存活检查 `/_ops/health` 和安装、数据库就绪检查 `/_ops/ready` 无需认证。采集 `/_ops/metrics` 时必须使用 Bearer 凭据。生产环境关闭调试。CI 在临时 SQLite、MySQL 和 PostgreSQL 上重复执行结构同步。在同级 Aula 仓库运行 `scripts/check-application.sh ../aula-starter` 可演练首次安装及备份恢复。升级、回退流程见 Aula 的 RELEASE.md。

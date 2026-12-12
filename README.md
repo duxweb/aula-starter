@@ -135,7 +135,6 @@ aula-starter/
 ├── modules.gen.go       # Registered module list (managed by aula CLI)
 ├── aula.modules.json    # Installed official module manifest
 ├── frontend.go          # Lumi frontend base & static asset configuration
-├── plugins.go           # Ed25519-signed out-of-process gRPC plugin configuration
 ├── Makefile             # Dev, test, vet, fmt, cross-compile release & DB container targets
 ├── Dockerfile           # Multi-stage single-binary production image
 ├── docker-compose.yml   # Compose stack with optional mysql / postgres profiles
@@ -165,6 +164,8 @@ aula-starter/
 ---
 
 ## Daily Development Workflow
+
+For local framework development, keep `aula`, `aula-modules`, `dux-orm` and `runa` next to this project. Copy `go.work.example` to `go.work` if no workspace exists. Verify `go env GOWORK` before running tests. The shared `aula.PluginConfigFromEnv(root)` reads the plugin settings. Before releasing check the pinned dependencies with `GOWORK=off go build -mod=readonly ./...`.
 
 ### 1. Scaffold & Manage Modules
 
@@ -344,3 +345,7 @@ Distributed under the **MIT License**. See [`LICENSE`](./LICENSE) for details.
 [badge-docker]: https://img.shields.io/badge/Docker-Ready-2496ED?style=for-the-badge&logo=docker&logoColor=white
 [badge-db]: https://img.shields.io/badge/SQLite_|_MySQL_|_PostgreSQL-334155?style=for-the-badge
 [docs-deploy-url]: https://duxweb.github.io/aula/guide/deployment/
+
+## Operational checks
+
+Set a random `AULA_MONITOR_TOKEN` to enable Runa Observe. Keep `/_ops/` private. The unauthenticated `/_ops/health` checks liveness and `/_ops/ready` checks installation and the database. Send the bearer token when scraping `/_ops/metrics`. Leave debug off. CI runs the module schema twice against disposable SQLite, MySQL and PostgreSQL databases. From a sibling Aula checkout run `scripts/check-application.sh ../aula-starter` for a clean installation and recovery rehearsal. See Aula's RELEASE.md for migration and rollback.
