@@ -264,8 +264,8 @@ github.com/dslipak/pdf v0.0.2/go.mod h1:2L3SnkI9cQwnAS9gfPz2iUoLC0rUZwbucpbKi5R1
 github.com/dustin/go-humanize v1.0.0/go.mod h1:HtrtbFcZ19U5GC7JDqmcUSB87Iq5E25KnS6fMYU6eOk=
 github.com/dustin/go-humanize v1.0.1 h1:GzkhY7T5VNhEkwH0PVJgjz+fX1rhBrR7pRT3mDkpeCY=
 github.com/dustin/go-humanize v1.0.1/go.mod h1:Mu1zIs6XwVuF/gI1OepvI0qD18qycQx+mFykh5fBlto=
-github.com/duxweb/aula v0.1.14 h1:b1HIaCA/ecdDnoCV0h4qT3iSJuP6Sa2NsvH0ng5E6O8=
-github.com/duxweb/aula v0.1.14/go.mod h1:i2ui3lAVYwxpFcpPr1CB+FCArpSJaR6WfIjklkmCLI0=
+github.com/duxweb/aula v0.1.15 h1:P8ZfXPXJGysYH9qfuJkcC7uo/qHYYv3tlA5j/58uv10=
+github.com/duxweb/aula v0.1.15/go.mod h1:i2ui3lAVYwxpFcpPr1CB+FCArpSJaR6WfIjklkmCLI0=
 github.com/duxweb/aula-modules/ai v0.1.10 h1:6LHEebH6FofAyYkpKkb84lS5BduqI1Wq7uo45lGOg00=
 github.com/duxweb/aula-modules/ai v0.1.10/go.mod h1:GkDTa4GhWczOaPTpMGPoGKZP85fYmOIjmadLGdPoKoE=
 github.com/duxweb/aula-modules/data v0.1.10 h1:rq5reCx2XCg4QAKjgtS96TrHeP6fFuxZiGzxiVMIoxU=
@@ -274,8 +274,8 @@ github.com/duxweb/aula-modules/extensions v0.1.10 h1:osgsYId4eRhLWgsUlj7WkAmOFh/
 github.com/duxweb/aula-modules/extensions v0.1.10/go.mod h1:j2kORAYj01k1eAxgGqzN0alz8JXTBWpikEp6BXAm+04=
 github.com/duxweb/aula-modules/install v0.1.10 h1:ErUOhgb29tivkBy7ZJ8Y+oZByXKzY3H3rAlu77RlBsg=
 github.com/duxweb/aula-modules/install v0.1.10/go.mod h1:tjveSUavZyglpV9WSUwf+hSuWo1zqvFDNwcNOtJ1fKU=
-github.com/duxweb/aula-modules/knowledge v0.1.10 h1:9sZP//LHggm2KCkAiMq3K6N+Vy3c5rkkEX/m729aGn0=
-github.com/duxweb/aula-modules/knowledge v0.1.10/go.mod h1:WaMwwyvP+ox+OAOe67oM42KvCEdYco/ZnS72go5uB2Q=
+github.com/duxweb/aula-modules/knowledge v0.1.11 h1:dzI6f6aZBXPG4nmh9nNKdL3RIKnZTi6Sj0qlPNEgRSs=
+github.com/duxweb/aula-modules/knowledge v0.1.11/go.mod h1:Pvg5Xso0J/tuu1ENJnQvCs9G+qYIERC4DagptYSut+A=
 github.com/duxweb/aula-modules/system v0.1.10 h1:49BrvebVZqJb6lY4qlGXpyN9f9+i8JnGAyodD+Bq1UY=
 github.com/duxweb/aula-modules/system v0.1.10/go.mod h1:8O7JNseKZsx0NRud+GNHI0RMJL1Lky6LiVEqxtuuc/8=
 github.com/duxweb/oro v0.1.7 h1:yn4Nts5WzGFNMbXXRsYoX7zNMq5JT33YGpHOpvTS47Q=

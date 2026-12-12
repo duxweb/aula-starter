@@ -39,7 +39,11 @@ jobs:
           fi
 
       - name: Verify dependency graph
-        run: go mod verify && go mod tidy -diff
+        run: |
+          go mod verify
+          go mod tidy -diff
+          scripts="$(go list -m -f '{{.Dir}}' github.com/duxweb/aula)/scripts"
+          bash "$scripts/check-application.sh" . --metadata-only
 
       - name: Vet
         run: go vet ./...
