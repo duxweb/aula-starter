@@ -349,3 +349,22 @@ docker compose up -d --build
 ## 运行检查
 
 通过随机密钥 `AULA_MONITOR_TOKEN` 启用 Runa Observe，并将 `/_ops/` 限制在运维网络。存活检查 `/_ops/health` 和安装、数据库就绪检查 `/_ops/ready` 无需认证。采集 `/_ops/metrics` 时必须使用 Bearer 凭据。生产环境关闭调试。CI 在临时 SQLite、MySQL 和 PostgreSQL 上重复执行结构同步。在同级 Aula 仓库运行 `scripts/check-application.sh ../aula-starter` 可演练首次安装及备份恢复。升级、回退流程见 Aula 的 RELEASE.md。
+
+### 在 Apple 芯片的 Mac 上验证 Linux 交付包
+
+安装 [Apple container 命令行工具](https://github.com/apple/container) 后启动服务，执行下列验收命令。测试容器以普通用户运行，限制为 2 核、768 MiB 内存和环回网络。只读挂载的临时目录只含二进制和测试脚本。首次运行需要下载固定版本的 Python Alpine 镜像。
+
+```sh
+container system start
+(
+  set -eu
+  export GOWORK=off
+  tmp=$(mktemp -d)
+  trap 'rm -rf "$tmp"' EXIT
+  CGO_ENABLED=0 GOOS=linux GOARCH=arm64 go build -mod=readonly -trimpath -o "$tmp/aula" .
+  scripts="$(go list -m -f '{{.Dir}}' github.com/duxweb/aula)/scripts"
+  python3 -B "$scripts/smoke-release.py" "$tmp/aula" --apple-container
+)
+```
+
+脚本会检查安装、重启、两次迁移、登录和退出、监控鉴权、正常关停与备份恢复，然后自动删除容器。仅在确定没有其他任务依赖该服务时执行 `container system stop`。

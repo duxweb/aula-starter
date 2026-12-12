@@ -47,8 +47,16 @@ jobs:
       - name: Race tests
         run: go test -race -count=1 ./...
 
-      - name: Build binary
-        run: go build -o /dev/null .
+      - name: Verify the distributable Linux binary
+        run: |
+          set -euo pipefail
+          scripts="$(go list -m -f '{{.Dir}}' github.com/duxweb/aula)/scripts"
+          app="$RUNNER_TEMP/aula-starter"
+          CGO_ENABLED=0 go build -mod=readonly -trimpath -ldflags="-s -w" -o "$app" .
+          python3 -B "$scripts/go-notices.py" "$app" "$RUNNER_TEMP/aula-notices" --strict
+          python3 -B "$scripts/smoke-release.py" "$app"
+          export PATH="$(pg_config --bindir):$PATH"
+          python3 -B "$scripts/smoke-failover.py" "$app"
 
   database-matrix:
     runs-on: ubuntu-latest
@@ -86,4 +94,7 @@ jobs:
         env:
           AULA_TEST_MYSQL_DSN: oro:oro_matrix_local@tcp(127.0.0.1:${{ job.services.mysql.ports[3306] }})/oro_matrix?parseTime=true&multiStatements=false
           AULA_TEST_PGSQL_DSN: postgres://oro:oro_matrix_local@127.0.0.1:${{ job.services.postgres.ports[5432] }}/oro_matrix?sslmode=disable
-        run: go test -mod=readonly -race -count=1 -v -run ^TestProjectSchema$ .
+        run: |
+          set -euo pipefail
+          go test -mod=readonly -race -count=1 -v -run '^TestProjectSchema$' .
+          go test -mod=readonly -race -count=1 -v -run '^TestCronAcrossReplicas$' github.com/duxweb/aula-modules/system/internal/service

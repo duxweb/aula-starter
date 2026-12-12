@@ -349,3 +349,22 @@ Distributed under the **MIT License**. See [`LICENSE`](./LICENSE) for details.
 ## Operational checks
 
 Set a random `AULA_MONITOR_TOKEN` to enable Runa Observe. Keep `/_ops/` private. The unauthenticated `/_ops/health` checks liveness and `/_ops/ready` checks installation and the database. Send the bearer token when scraping `/_ops/metrics`. Leave debug off. CI runs the module schema twice against disposable SQLite, MySQL and PostgreSQL databases. From a sibling Aula checkout run `scripts/check-application.sh ../aula-starter` for a clean installation and recovery rehearsal. See Aula's RELEASE.md for migration and rollback.
+
+### Isolated Linux test on Apple silicon
+
+With the [Apple container CLI](https://github.com/apple/container) installed, start its service and run the release drill. The test guest runs as a non-root user with 2 CPUs, 768 MiB of memory and only loopback networking. Only the binary and test scripts are copied into a temporary read-only mount. The first run downloads a pinned Python Alpine image.
+
+```sh
+container system start
+(
+  set -eu
+  export GOWORK=off
+  tmp=$(mktemp -d)
+  trap 'rm -rf "$tmp"' EXIT
+  CGO_ENABLED=0 GOOS=linux GOARCH=arm64 go build -mod=readonly -trimpath -o "$tmp/aula" .
+  scripts="$(go list -m -f '{{.Dir}}' github.com/duxweb/aula)/scripts"
+  python3 -B "$scripts/smoke-release.py" "$tmp/aula" --apple-container
+)
+```
+
+The drill checks installation, restarts, two schema syncs, login and logout, monitoring, graceful shutdown and snapshot recovery. It removes the guest. Run `container system stop` only when no other tasks depend on the service.

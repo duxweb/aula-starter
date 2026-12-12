@@ -4,6 +4,7 @@ import (
 	"context"
 	"log"
 	"os"
+	_ "time/tzdata" // Keep named time zones available in minimal containers.
 
 	"github.com/duxweb/aula"
 	"github.com/duxweb/aula/monitor"
