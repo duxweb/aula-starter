@@ -264,8 +264,8 @@ github.com/dslipak/pdf v0.0.2/go.mod h1:2L3SnkI9cQwnAS9gfPz2iUoLC0rUZwbucpbKi5R1
 github.com/dustin/go-humanize v1.0.0/go.mod h1:HtrtbFcZ19U5GC7JDqmcUSB87Iq5E25KnS6fMYU6eOk=
 github.com/dustin/go-humanize v1.0.1 h1:GzkhY7T5VNhEkwH0PVJgjz+fX1rhBrR7pRT3mDkpeCY=
 github.com/dustin/go-humanize v1.0.1/go.mod h1:Mu1zIs6XwVuF/gI1OepvI0qD18qycQx+mFykh5fBlto=
-github.com/duxweb/aula v0.1.15 h1:P8ZfXPXJGysYH9qfuJkcC7uo/qHYYv3tlA5j/58uv10=
-github.com/duxweb/aula v0.1.15/go.mod h1:i2ui3lAVYwxpFcpPr1CB+FCArpSJaR6WfIjklkmCLI0=
+github.com/duxweb/aula v0.1.16 h1:nWfMcof9rGcTRTowRPXFRh7Et4jxsVLBTG4+9FdPbJw=
+github.com/duxweb/aula v0.1.16/go.mod h1:i2ui3lAVYwxpFcpPr1CB+FCArpSJaR6WfIjklkmCLI0=
 github.com/duxweb/aula-modules/ai v0.1.10 h1:6LHEebH6FofAyYkpKkb84lS5BduqI1Wq7uo45lGOg00=
 github.com/duxweb/aula-modules/ai v0.1.10/go.mod h1:GkDTa4GhWczOaPTpMGPoGKZP85fYmOIjmadLGdPoKoE=
 github.com/duxweb/aula-modules/data v0.1.10 h1:rq5reCx2XCg4QAKjgtS96TrHeP6fFuxZiGzxiVMIoxU=
