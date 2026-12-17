@@ -10,7 +10,7 @@ import (
 func frontendConfig(root string) aula.FrontendConfig {
 	config := aula.FrontendConfig{
 		ID:      "aula",
-		Title:   "Aula Admin",
+		Title:   "Aula",
 		Public:  os.DirFS(filepath.Join(root, "public")),
 		BaseURL: os.Getenv("AULA_FRONTEND_URL"),
 	}

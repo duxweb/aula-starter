@@ -57,6 +57,23 @@ func TestFrontendUsesProjectBuildAndPublicDirectory(t *testing.T) {
 	}
 }
 
+func TestDefaultSignInBrandMatchesSiteSettings(t *testing.T) {
+	t.Setenv("AULA_FRONTEND_DIR", "")
+	t.Setenv("AULA_FRONTEND_URL", "")
+	app := aula.New().Frontend(frontendConfig(t.TempDir()))
+	if err := app.Freeze(t.Context()); err != nil {
+		t.Fatal(err)
+	}
+	response := httptest.NewRecorder()
+	app.Kit().RouteRegistry().Handler().ServeHTTP(response, httptest.NewRequest(http.MethodGet, "/admin/config.json", nil))
+	var config struct {
+		Panels struct{ Login struct{ Title string } }
+	}
+	if err := json.Unmarshal(response.Body.Bytes(), &config); err != nil || config.Panels.Login.Title != "Aula" {
+		t.Fatalf("default sign-in title = %q, err = %v", config.Panels.Login.Title, err)
+	}
+}
+
 func TestFrontendDefaultsToEmbeddedBuild(t *testing.T) {
 	t.Setenv("AULA_FRONTEND_DIR", "")
 	t.Setenv("AULA_FRONTEND_URL", "")
